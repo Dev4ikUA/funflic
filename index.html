@@ -1,403 +1,60 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SaturnX — SEGA Saturn Emulator</title>
-  <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A collection of software, engineering projects, and experiments.">
+  <title>Projects — Personal Portfolio</title>
   <style>
-    :root {
-      --accent: #0078d7; /* Classic Windows 10 Blue (2015) */
-      --accent-hover: #005a9e;
-      --bg-dark: #1f1f1f;
-      --panel-bg: #2b2b2b;
-      --tile-bg: #333333;
-      --tile-hover: #3a3a3a;
-      --border-color: #454545;
-      --text-main: #ffffff;
-      --text-muted: #cccccc;
-      --mega-red: #d13438;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      border-radius: 0 !important; /* Early UWP: Strict 0px sharp corners */
-    }
-
-    body {
-      background-color: var(--bg-dark);
-      color: var(--text-main);
-      font-family: 'Segoe UI', -apple-system, sans-serif;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      line-height: 1.4;
-    }
-
-    /* UWP Window Title Bar (Windows 10 TH1/TH2 style) */
-    .title-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 32px;
-      padding: 0 12px;
-      background: #000000;
-      font-size: 12px;
-      color: #999999;
-      user-select: none;
-      border-bottom: 1px solid #111;
-    }
-
-    .title-bar-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .app-icon {
-      width: 16px;
-      height: 16px;
-      background: var(--accent);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 9px;
-      font-weight: bold;
-      color: #fff;
-    }
-
-    .window-controls {
-      display: flex;
-    }
-
-    .win-btn {
-      width: 45px;
-      height: 32px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 10px;
-      color: #ccc;
-    }
-
-    .win-btn-close:hover {
-      background: #e81123;
-      color: #fff;
-    }
-
-    /* App Header / Command Area */
-    header {
-      padding: 30px 40px 10px;
-    }
-
-    .app-title {
-      font-size: 36px;
-      font-weight: 300; /* Segoe UI Light */
-      letter-spacing: -0.5px;
-      margin-bottom: 5px;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 2px 8px;
-      background: var(--accent);
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-bottom: 20px;
-    }
-
-    /* Main Dashboard Layout */
-    .dashboard-container {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 10px 40px 40px;
-      width: 100%;
-      display: grid;
-      grid-template-columns: 1fr 340px;
-      gap: 30px;
-    }
-
-    @media (max-width: 850px) {
-      .dashboard-container {
-        grid-template-columns: 1fr;
-        padding: 10px 20px 20px;
-      }
-    }
-
-    .section-title {
-      font-size: 18px;
-      font-weight: 300;
-      margin-bottom: 15px;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    /* Hero & Action Buttons */
-    .hero p {
-      font-size: 15px;
-      color: var(--text-muted);
-      margin-bottom: 25px;
-      max-width: 600px;
-    }
-
-    .btn-group {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 35px;
-    }
-
-    /* Windows 10 Flat Button Styling */
-    .btn {
-      padding: 10px 24px;
-      font-size: 14px;
-      font-weight: 600;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      transition: background 0.1s, border-color 0.1s;
-      border: 2px solid transparent;
-      cursor: pointer;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-hover);
-      border-color: #ffffff;
-    }
-
-    .btn-mega {
-      background: #2b2b2b;
-      color: #ff5252;
-      border: 2px solid var(--mega-red);
-    }
-
-    .btn-mega:hover {
-      background: var(--mega-red);
-      color: #ffffff;
-    }
-
-    /* UWP Content Tiles */
-    .tiles-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 12px;
-    }
-
-    .tile {
-      background: var(--tile-bg);
-      padding: 20px;
-      border: 1px solid transparent;
-      transition: border-color 0.1s, background 0.1s;
-    }
-
-    .tile:hover {
-      background: var(--tile-hover);
-      border-color: #555555;
-    }
-
-    .tile h3 {
-      font-size: 15px;
-      font-weight: 600;
-      margin-bottom: 8px;
-      color: #ffffff;
-    }
-
-    .tile p {
-      color: var(--text-muted);
-      font-size: 13px;
-    }
-
-    /* Live Tile RSS Widget */
-    .rss-section {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .rss-container {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .live-tile {
-      background: var(--accent);
-      padding: 16px;
-      position: relative;
-      min-height: 90px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      text-decoration: none;
-      color: #ffffff;
-      border: 2px solid transparent;
-      transition: border-color 0.1s, transform 0.1s;
-    }
-
-    .live-tile:hover {
-      border-color: #ffffff;
-    }
-
-    .live-tile-sub {
-      background: var(--panel-bg);
-      border: 1px solid var(--border-color);
-    }
-
-    .live-tile-sub:hover {
-      background: var(--tile-hover);
-      border-color: #666;
-    }
-
-    .tile-title {
-      font-size: 13px;
-      font-weight: 600;
-      line-height: 1.3;
-      margin-bottom: 8px;
-    }
-
-    .tile-date {
-      font-size: 11px;
-      opacity: 0.8;
-      align-self: flex-end;
-    }
-
-    footer {
-      padding: 20px 40px;
-      background: #141414;
-      border-top: 1px solid var(--border-color);
-      color: #777777;
-      font-size: 12px;
-    }
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+    :root{color-scheme:dark;--bg:#101010;--panel:#171717;--line:#303030;--text:#f2f0eb;--muted:#a09d96;--accent:#ff8a32}
+    *{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{margin:0;min-height:100vh;color:var(--text);background:radial-gradient(ellipse at 75% 0%,#282019 0%,var(--bg) 42%);font-family:Manrope,system-ui,sans-serif}
+    a{color:inherit;text-decoration:none}.topbar{height:76px;padding:0 max(6vw,24px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #292929}
+    .brand{font-weight:800;letter-spacing:.12em;font-size:14px}.brand span,h1 span{color:var(--accent)}.top-note,.back{color:var(--muted);font-size:13px}
+    .wrap{width:min(100% - 48px,1040px);margin:0 auto}.intro{padding:105px 0 54px}
+    .eyebrow,.tag{color:var(--accent);font:11px 'DM Mono',monospace;letter-spacing:.13em}
+    h1{margin:18px 0 12px;font-size:clamp(42px,8vw,76px);line-height:1.05;letter-spacing:-.06em}.lead{color:var(--muted);font-size:17px;line-height:1.7;max-width:620px}
+    .projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.project-card{min-height:260px;padding:27px;display:flex;flex-direction:column;background:linear-gradient(145deg,#1c1c1c,#141414);border:1px solid var(--line);border-radius:12px;transition:border-color .2s,transform .2s,background .2s}
+    .project-card:hover{border-color:var(--accent);transform:translateY(-4px);background:#1d1a17}.card-top{display:flex;justify-content:space-between;align-items:center}.arrow{color:var(--accent);font-size:21px}
+    h2{margin:30px 0 10px;font-size:25px;letter-spacing:-.04em}.project-card p,.detail-panel p,.detail-panel li{color:var(--muted);line-height:1.75;font-size:14px}
+    .card-link{margin-top:auto;padding-top:24px;font-size:13px;font-weight:700}.card-link b{color:var(--accent);margin-left:5px}
+    footer{margin-top:90px;padding:22px 0 30px;border-top:1px solid #292929;color:#777;font:10px 'DM Mono',monospace;letter-spacing:.12em}
+    @media(max-width:650px){.topbar{height:64px}.top-note{display:none}.intro{padding:76px 0 36px}.projects{grid-template-columns:1fr}.project-card{min-height:230px}}
   </style>
 </head>
 <body>
-
-  <!-- Title bar (Windows 10 UWP 2015 Style) -->
-  <div class="title-bar">
-    <div class="title-bar-left">
-      <span class="app-icon">SX</span>
-      <span>SaturnX Emulation Environment</span>
-    </div>
-    <div class="window-controls">
-      <span class="win-btn">‒</span>
-      <span class="win-btn">□</span>
-      <span class="win-btn win-btn-close">✕</span>
-    </div>
-  </div>
-
-  <header>
-    <div class="badge">Windows 10 x64 Native</div>
-    <h1 class="app-title">SaturnX v0.2-BETA</h1>
+  <header class="topbar">
+    <a class="brand" href="/">SUNFLOWERR (Dev4ikUA)<span>.</span></a>
+    <span class="top-note">Personal project directory</span>
   </header>
-
-  <main class="dashboard-container">
-    
-    <!-- Main Content -->
-    <div class="main-content">
-      <div class="hero">
-        <p>Native Sega Saturn PC emulator for Windows. Built with MSVC and powered by the Beetle Saturn core to achieve maximum performance and low latency.</p>
-        
-        <div class="btn-group">
-          <a href="https://funflic.pp.ua/apps/saturnx_0.2_RELEASE.zip" target="_blank" class="btn btn-primary">
-             Download Win64 (.ZIP)
-          </a>
-          <a href="https://mega.nz/file/1ZBgSB6Z#NrDywrfgEDcVMGgBgZgEmDI8rftsC0oIaAPuzUomkfc" target="_blank" rel="noopener" class="btn btn-mega">
-            ☁️ Mirror via MEGA.nz
-          </a>
-        </div>
-      </div>
-
-      <div class="section-title">System Components</div>
-      <div class="tiles-grid">
-        <div class="tile">
-          <h3>Beetle Saturn Core</h3>
-          <p>High-accuracy emulation for VDP1/VDP2 processors and CD-ROM controllers.</p>
-        </div>
-        <div class="tile">
-          <h3>MSVC Vectorization</h3>
-          <p>Optimized Visual Studio build utilizing AVX2/SSE4.2 vector instruction sets.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Right Sidebar: Live Tiles / RSS Updates -->
-    <aside class="rss-section">
-      <div class="section-title">Latest Updates (RSS)</div>
-      <div class="rss-container" id="rss-feed">
-        <!-- Placeholder Tile while loading -->
-        <div class="live-tile">
-          <div class="tile-title">Loading feed...</div>
-          <div class="tile-date">RSS Feed</div>
-        </div>
-      </div>
-    </aside>
-
+  <main class="wrap">
+    <section class="intro">
+      <p class="eyebrow">Sunflowerr (Dev4ikUA) / 2026</p>
+      <h1>My <span>Projects</span></h1>
+      <p class="lead">A collection of software, engineering projects, and experiments.</p>
+    </section>
+    <section class="projects" aria-label="Projects">
+      <a class="project-card" href="/c3dc">
+        <div class="card-top"><span class="tag">HARDWARE / ISA</span><span class="arrow">↗</span></div>
+        <h2>Cellarium / C3DC</h2>
+        <p>A Big-Endian 3D Matrix SoC concept, including architecture documentation and an emulator.</p>
+        <span class="card-link">Explore project <b>→</b></span>
+      </a>
+      <a class="project-card" href="/sierix">
+        <div class="card-top"><span class="tag">MACOS / SWIFT</span><span class="arrow">↗</span></div>
+        <h2>Sierix</h2>
+        <p>A native macOS client for the Gemini API, built with AppKit and featuring Markdown rendering.</p>
+        <span class="card-link">Explore project <b>→</b></span>
+      </a>
+      <a class="project-card" href="/sx.html">
+        <div class="card-top"><span class="tag">SEGA SATURN / EMULATION</span><span class="arrow">↗</span></div>
+        <h2>SaturnX</h2>
+        <p>An experimental SEGA Saturn emulator frontend built around the Beetle Saturn Libretro core.</p>
+        <span class="card-link">Explore project <b>→</b></span>
+      </a>
+    </section>
+    <footer>© 2026 · SUNFLOWERR (Dev4ikUA) PROJECT DIRECTORY</footer>
   </main>
-
-  <footer>
-    <p>SaturnX is an open-source project. Sega Saturn is a registered trademark of SEGA Corporation.</p>
-  </footer>
-
-  <script>
-    async function loadRSS() {
-      const rssUrl = 'https://funflic.pp.ua/feed.xml';
-      const container = document.getElementById('rss-feed');
-
-      try {
-        const response = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`);
-        const data = await response.json();
-
-        if (data.status === 'ok' && data.items.length > 0) {
-          container.innerHTML = '';
-          
-          data.items.slice(0, 3).forEach((item, index) => {
-            const date = new Date(item.pubDate).toLocaleDateString('en-US', {
-              day: 'numeric', month: 'short'
-            });
-            
-            const tile = document.createElement('a');
-            tile.href = item.link;
-            tile.target = '_blank';
-            // First item highlights as the main Live Tile
-            tile.className = index === 0 ? 'live-tile' : 'live-tile live-tile-sub';
-            
-            tile.innerHTML = `
-              <div class="tile-title">${item.title}</div>
-              <div class="tile-date">${date}</div>
-            `;
-            container.appendChild(tile);
-          });
-        } else {
-          throw new Error('No items found');
-        }
-      } catch (err) {
-        // Fallback live tiles (Windows 10 Metro Style)
-        container.innerHTML = `
-          <a href="#" class="live-tile">
-            <div class="tile-title">SaturnX v0.2-BETA Release Available</div>
-            <div class="tile-date">September 2, 2026</div>
-          </a>
-          <a href="#" class="live-tile live-tile-sub">
-            <div class="tile-title">SaturnX v0.1-BETA Release</div>
-            <div class="tile-date">September 1, 2026</div>
-          </a>
-        `;
-      }
-    }
-
-    loadRSS();
-  </script>
-
 </body>
 </html>
+
