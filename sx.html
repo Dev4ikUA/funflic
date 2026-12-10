@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SaturnX — Projects</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+    :root{color-scheme:dark;--bg:#101010;--panel:#171717;--line:#303030;--text:#f2f0eb;--muted:#a09d96;--accent:#ff8a32}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--text);background:radial-gradient(ellipse at 75% 0%,#282019 0%,var(--bg) 42%);font-family:Manrope,system-ui,sans-serif}
+    a{color:inherit;text-decoration:none}.topbar{height:76px;padding:0 max(6vw,24px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #292929}
+    .brand{font-weight:800;letter-spacing:.12em;font-size:14px}.brand span,h1 span{color:var(--accent)}.back{color:var(--muted);font-size:13px}.back:hover{color:var(--accent)}
+    .wrap{width:min(100% - 48px,1040px);margin:0 auto;padding-top:85px}.eyebrow{color:var(--accent);font:11px 'DM Mono',monospace;letter-spacing:.13em}
+    h1{margin:18px 0 8px;font-size:clamp(42px,8vw,76px);line-height:1.05;letter-spacing:-.06em}.lead{color:var(--muted);font-size:17px;line-height:1.7}
+    .detail-panel{margin-top:45px;padding:30px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}h2{margin:8px 0 10px;font-size:18px}
+    .detail-panel h2:not(:first-child){margin-top:30px}.detail-panel p,.detail-panel li{color:var(--muted);line-height:1.75;font-size:14px}.detail-panel ul{padding-left:20px}
+    .detail-panel a{color:var(--accent)}.detail-panel a:hover{text-decoration:underline}.muted{color:#777!important;font-size:12px!important}footer{margin-top:90px;padding:22px 0 30px;border-top:1px solid #292929;color:#777;font:10px 'DM Mono',monospace;letter-spacing:.12em}
+    @media(max-width:650px){.topbar{height:64px}.wrap{padding-top:65px}.detail-panel{padding:22px}}
+  </style>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/">PROJECTS<span>.</span></a><a class="back" href="/">← All projects</a></header>
+  <main class="wrap">
+    <p class="eyebrow">SEGA SATURN / EMULATION</p>
+    <h1>SaturnX</h1>
+    <p class="lead">A work-in-progress SEGA Saturn emulator frontend.</p>
+    <section class="detail-panel">
+      <h2>About</h2>
+      <p>SaturnX is an experimental, work-in-progress emulator frontend built around the Beetle Saturn Libretro core. It uses a native Win32 interface and Vulkan rendering.</p>
+      <h2>Current Features</h2>
+      <ul><li>Loads the Beetle Saturn Libretro core</li><li>Supports CUE/BIN disc images and SEGA Saturn BIOS</li><li>Presents video frames through a Vulkan renderer</li><li>Provides Saturn controller input</li></ul>
+      <p class="muted">Project page — <a href="https://github.com/Dev4ikUA/saturnx" target="_blank" rel="noopener noreferrer">https://github.com/Dev4ikUA/saturnx</a></p>
+    </section>
+    <footer>© 2026 · SATURNX</footer>
+  </main>
+</body>
+</html>
